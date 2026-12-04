@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>visa_ver_by — Визовый агент Вероника</title>
+  <title>visa_ver.by — Визовый агент Вероника</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -38,7 +38,7 @@
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      touch-action: pan-x pan-y;
+      touch-action: pan-y;
     }
 
     body {
@@ -50,7 +50,12 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      touch-action: pan-x pan-y;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    img, svg {
+      max-width: 100%;
     }
 
     a {
@@ -75,6 +80,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      width: 100%;
       background: rgba(15, 17, 21, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -86,14 +92,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 64px;
+      min-height: 68px;
+      width: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-dot {
@@ -102,12 +109,14 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px rgba(229, 203, 154, 0.6);
+      flex-shrink: 0;
     }
 
     .brand-name {
       font-weight: 700;
       font-size: 16px;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .brand-badge {
@@ -117,6 +126,7 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .nav {
@@ -149,6 +159,7 @@
       justify-content: center;
       cursor: pointer;
       transition: 0.2s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -160,14 +171,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       font-size: 13px;
       font-weight: 500;
-      white-space: nowrap;
       transition: 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn-header:hover {
@@ -178,6 +189,7 @@
     /* Hero */
     .hero {
       padding: 42px 0 36px;
+      width: 100%;
     }
 
     .hero-grid {
@@ -185,9 +197,10 @@
       grid-template-columns: 1.25fr 0.85fr;
       gap: 32px;
       align-items: center;
+      width: 100%;
     }
 
-    .hero-grid > div {
+    .hero-grid > * {
       min-width: 0;
     }
 
@@ -200,30 +213,31 @@
       color: var(--accent);
       background: rgba(229, 203, 154, 0.08);
       border: 1px solid rgba(229, 203, 154, 0.22);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       max-width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(26px, 4.2vw, 48px);
+      font-size: clamp(28px, 4.2vw, 48px);
       line-height: 1.14;
       font-weight: 800;
       letter-spacing: -0.025em;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      word-wrap: break-word;
     }
 
     .hero-sub {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--muted);
       max-width: 560px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .country-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .country-pill {
@@ -241,8 +255,8 @@
     .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 28px;
     }
 
     .btn-primary {
@@ -402,7 +416,7 @@
     /* Sections */
     .section {
       padding: 36px 0;
-      overflow: hidden;
+      width: 100%;
     }
 
     .section-head {
@@ -410,14 +424,14 @@
     }
 
     .section-head h2 {
-      font-size: clamp(21px, 3vw, 28px);
+      font-size: clamp(22px, 3vw, 28px);
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
     .section-head p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
     }
 
@@ -517,14 +531,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .dest-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 19px;
       font-weight: 700;
     }
@@ -534,7 +548,7 @@
       color: var(--muted);
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -590,7 +604,7 @@
 
     .info-card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
@@ -609,6 +623,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .info-card p {
@@ -676,6 +691,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .approval-country {
@@ -690,7 +706,6 @@
       border: 1px solid rgba(74, 222, 128, 0.25);
       padding: 3px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
     .approval-card p {
@@ -711,7 +726,7 @@
     }
 
     .form-left h2 {
-      font-size: clamp(23px, 3vw, 32px);
+      font-size: clamp(24px, 3vw, 32px);
       font-weight: 800;
       line-height: 1.18;
       margin-bottom: 12px;
@@ -748,7 +763,7 @@
       color: var(--muted);
     }
 
-    /* 16px prevents automatic zoom on focus on iOS & Android */
+    /* 16px предотвращает автоматическое приближение экрана на iPhone/Android при нажатии на поле */
     .field-control {
       width: 100%;
       padding: 12px 14px;
@@ -792,7 +807,7 @@
     }
 
     /* ============================================================
-       MOBILE ADAPTATION
+       MOBILE ADAPTATION — ЧИСТАЯ ВЕРТИКАЛЬНАЯ ВЁРСТКА БЕЗ ОБРЕЗОК
        ============================================================ */
     @media (max-width: 960px) {
       .nav {
@@ -815,6 +830,15 @@
         padding: 0 16px;
       }
 
+      .header-inner {
+        min-height: 58px;
+        gap: 8px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
       .brand-badge {
         display: none;
       }
@@ -828,71 +852,97 @@
         padding: 20px 0 24px;
       }
 
-      .section {
-        padding: 22px 0;
+      .pill-tag {
+        font-size: 12px;
+        padding: 5px 12px;
+        margin-bottom: 14px;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+        line-height: 1.18;
+        margin-bottom: 12px;
+      }
+
+      .hero-sub {
+        font-size: 14.5px;
+        margin-bottom: 18px;
+      }
+
+      .country-pills {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .country-pill {
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 13px;
       }
 
       .hero-btns {
         flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
       }
 
       .hero-btns .btn-primary,
       .hero-btns .btn-secondary {
         width: 100%;
+        padding: 13px 16px;
       }
 
-      /* Горизонтальные ленты карточек внутри ширины экрана без вылета за границы */
+      /* Все карточки аккуратно размещаются по ширине экрана в 1 колонку — ничего не уезжает за край */
       .hero-mini-cards,
       .quiz-grid,
       .dest-grid,
       .cards-3,
       .steps-grid,
       .approvals-grid {
-        display: flex;
-        flex-wrap: nowrap;
-        width: 100%;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 10px;
-        padding-bottom: 4px;
-        touch-action: pan-x;
-      }
-
-      .hero-mini-cards::-webkit-scrollbar,
-      .quiz-grid::-webkit-scrollbar,
-      .dest-grid::-webkit-scrollbar,
-      .cards-3::-webkit-scrollbar,
-      .steps-grid::-webkit-scrollbar,
-      .approvals-grid::-webkit-scrollbar {
-        display: none;
+        width: 100%;
       }
 
       .mini-card {
-        flex: 0 0 210px;
-        min-width: 210px;
-        padding: 12px 13px;
+        padding: 12px 14px;
         border-radius: 14px;
-        scroll-snap-align: start;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      .section-head {
+        margin-bottom: 16px;
+      }
+
+      .section-head h2 {
+        font-size: 22px;
+      }
+
+      .section-head p {
+        font-size: 13.5px;
       }
 
       .quiz-box {
-        flex: 0 0 255px;
-        min-width: 255px;
-        padding: 14px;
+        padding: 15px;
         border-radius: 14px;
-        scroll-snap-align: start;
       }
 
       .quiz-opt {
-        padding: 6px 10px;
-        font-size: 12.5px;
+        padding: 8px 12px;
+        font-size: 13px;
       }
 
       .quiz-result-bar {
         padding: 14px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
       }
 
       .quiz-result-bar .btn-primary {
@@ -900,47 +950,20 @@
       }
 
       .dest-card {
-        flex: 0 0 265px;
-        min-width: 265px;
-        padding: 16px;
+        padding: 18px;
         border-radius: 16px;
         gap: 14px;
-        scroll-snap-align: start;
       }
 
       .dest-title {
-        font-size: 16.5px;
-      }
-
-      .dest-info {
-        font-size: 12.5px;
-        gap: 6px;
+        font-size: 17px;
       }
 
       .info-card,
+      .step-card,
       .approval-card {
-        flex: 0 0 250px;
-        min-width: 250px;
-        padding: 15px;
+        padding: 16px;
         border-radius: 14px;
-        scroll-snap-align: start;
-      }
-
-      .info-card h3 {
-        font-size: 14.5px;
-      }
-
-      .info-card p,
-      .approval-card p {
-        font-size: 12.5px;
-      }
-
-      .step-card {
-        flex: 0 0 220px;
-        min-width: 220px;
-        padding: 14px;
-        border-radius: 14px;
-        scroll-snap-align: start;
       }
 
       .form-wrap {
@@ -956,6 +979,10 @@
       .form-links .btn-secondary {
         width: 100%;
       }
+
+      .form-fields .btn-primary {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -966,7 +993,7 @@
     <div class="container header-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span class="brand-name">visa_ver_by</span>
+        <span class="brand-name">visa_ver.by</span>
         <span class="brand-badge">Визовый агент Вероника</span>
       </div>
 
@@ -1041,7 +1068,7 @@
           <div class="profile-overlay">
             <div>
               <div class="profile-name">Вероника</div>
-              <div class="profile-role">Визовый агент • visa_ver_by</div>
+              <div class="profile-role">Визовый агент • visa_ver.by</div>
             </div>
             <div class="status-badge">
               <span class="status-dot"></span> На связи
@@ -1364,25 +1391,29 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><strong>visa_ver_by</strong> • Визовый агент Вероника</div>
+      <div class="footer-brand"><strong>visa_ver.by</strong> • Визовый агент Вероника</div>
       <div>Телеграм: <a href="https://t.me/k_veronika96" target="_blank" rel="noopener">@k_veronika96</a></div>
     </div>
   </footer>
 
   <script>
-    // Запрет масштабирования пальцами (pinch-to-zoom) и двойным касанием на мобильных устройствах
-    document.addEventListener("touchstart", function (e) {
-      if (e.touches.length > 1) {
-        e.preventDefault();
-      }
-    }, { passive: false });
-
+    // Жёсткая блокировка зума пальцами (pinch-to-zoom) и двойного тапа на iOS / Android
     document.addEventListener("gesturestart", function (e) {
       e.preventDefault();
     }, { passive: false });
 
     document.addEventListener("gesturechange", function (e) {
       e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener("gestureend", function (e) {
+      e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+      }
     }, { passive: false });
 
     let lastTouchEnd = 0;
@@ -1463,7 +1494,7 @@
       const comment = document.getElementById("clientComment").value.trim();
 
       const lines = [
-        "Здравствуйте, Вероника! Заявка с сайта visa_ver_by:",
+        "Здравствуйте, Вероника! Заявка с сайта visa_ver.by:",
         `• Имя: ${name}`,
         `• Контакт: ${contact}`,
         `• Услуга: ${service}`
