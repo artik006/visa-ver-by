@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>visa_ver.by — Визовый агент Вероника</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #15181e;
+      --card: #181c23;
+      --card-2: #1e232c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(232, 207, 156, 0.28);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5cb9a;
+      --accent-hover: #f0d9ad;
+      --accent-text: #141518;
+      --green: #4ade80;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(229, 203, 154, 0.6);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card-2);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .btn-header:hover {
+      border-color: var(--border-strong);
+      background: var(--card-2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 42px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--accent);
+      background: rgba(229, 203, 154, 0.08);
+      border: 1px solid rgba(229, 203, 154, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .country-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--card-2);
+    }
+
+    .hero-mini-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mini-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mini-card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.8;
+      background: linear-gradient(160deg, #252a34 0%, #14171d 100%);
+    }
+
+    .profile-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      z-index: 0;
+    }
+
+    .profile-photo-wrap img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 36px 18px 16px;
+      background: linear-gradient(to top, rgba(12, 14, 18, 0.94) 15%, rgba(12, 14, 18, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profile-name {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .profile-role {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(20, 24, 30, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .quiz-box-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #e5e7eb;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #d1d5db;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--border-strong);
+    }
+
+    .quiz-opt.active {
+      background: rgba(229, 203, 154, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .quiz-result-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-result-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .quiz-result-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Destinations (2x2 on desktop, smooth compact horizontal scroll on mobile) */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .dest-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dest-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .dest-badge {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dest-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .dest-info strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .btn-card {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-card:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Services & Cases */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .info-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .price-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(229, 203, 154, 0.1);
+      border: 1px solid rgba(229, 203, 154, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .info-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(229, 203, 154, 0.12);
+      border: 1px solid rgba(229, 203, 154, 0.25);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Approvals */
+    .approvals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .approval-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .approval-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .approval-country {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .approval-term {
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .approval-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Application Form */
+    .form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .form-left h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .form-left p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 420px;
+    }
+
+    .form-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .field-control:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.field-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand strong {
+      color: var(--text);
+    }
+
+    /* ============================================================
+       MOBILE ADAPTATION & COMPACT SMOOTH HORIZONTAL SWIPE CARDS
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .form-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo-wrap {
+        aspect-ratio: 4 / 4.2;
+        max-height: 440px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .brand-badge {
+        display: none;
+      }
+
+      .hero {
+        padding: 24px 0 24px;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      /* Горизонтальные ленты карточек: компактный размер + плавный свайп до конца без обрезки */
+      .hero-mini-cards,
+      .quiz-grid,
+      .dest-grid,
+      .cards-3,
+      .steps-grid,
+      .approvals-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 16px;
+        scroll-padding-right: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 10px;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 4px;
+      }
+
+      .hero-mini-cards::-webkit-scrollbar,
+      .quiz-grid::-webkit-scrollbar,
+      .dest-grid::-webkit-scrollbar,
+      .cards-3::-webkit-scrollbar,
+      .steps-grid::-webkit-scrollbar,
+      .approvals-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Гарантированный отступ в конце ленты, чтобы последняя рамка полностью доезжала */
+      .hero-mini-cards::after,
+      .quiz-grid::after,
+      .dest-grid::after,
+      .cards-3::after,
+      .steps-grid::after,
+      .approvals-grid::after {
+        content: "";
+        flex: 0 0 6px;
+      }
+
+      /* Компактные размеры рамок на мобильном экране */
+      .mini-card {
+        flex: 0 0 215px;
+        min-width: 215px;
+        padding: 12px 13px;
+        border-radius: 14px;
+        scroll-snap-align: start;
+      }
+
+      .quiz-box {
+        flex: 0 0 265px;
+        min-width: 265px;
+        padding: 14px;
+        border-radius: 14px;
+        scroll-snap-align: start;
+      }
+
+      .quiz-opt {
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      .dest-card {
+        flex: 0 0 272px;
+        min-width: 272px;
+        padding: 16px;
+        border-radius: 16px;
+        gap: 14px;
+        scroll-snap-align: start;
+      }
+
+      .dest-title {
+        font-size: 16.5px;
+      }
+
+      .dest-info {
+        font-size: 12.5px;
+        gap: 6px;
+      }
+
+      .info-card,
+      .approval-card {
+        flex: 0 0 255px;
+        min-width: 255px;
+        padding: 15px;
+        border-radius: 14px;
+        scroll-snap-align: start;
+      }
+
+      .info-card h3 {
+        font-size: 14.5px;
+      }
+
+      .info-card p,
+      .approval-card p {
+        font-size: 12.5px;
+      }
+
+      .step-card {
+        flex: 0 0 225px;
+        min-width: 225px;
+        padding: 14px;
+        border-radius: 14px;
+        scroll-snap-align: start;
+      }
+
+      .form-wrap {
+        padding: 20px 16px;
+        border-radius: 18px;
+        gap: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">visa_ver.by</span>
+        <span class="brand-badge">Визовый агент Вероника</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#quiz">Подбор визы</a>
+        <a href="#destinations">Направления</a>
+        <a href="#cases">Сложные случаи</a>
+        <a href="#steps">Как работаем</a>
+        <a href="#approvals">Одобрения</a>
+        <a href="#order">Заявка</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://instagram.com/visa_ver.by" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+        </a>
+        <a href="https://t.me/k_veronika96" target="_blank" rel="noopener" class="btn-header">
+          <span>✈</span> Написать Веронике
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">Срочно нужна виза? Личное сопровождение под ключ</div>
+        <h1>Оформление виз в Европу с визовым агентом Вероникой</h1>
+        <p class="hero-sub">
+          Запись в визовые центры, подготовка полного пакета документов, срочная подача и индивидуальные консультации по открытию виз в Польшу, Испанию, Грецию и Италию.
+        </p>
+
+        <div class="country-pills">
+          <div class="country-pill">🇵🇱 Польша</div>
+          <div class="country-pill">🇪🇸 Испания</div>
+          <div class="country-pill">🇬🇷 Греция</div>
+          <div class="country-pill">🇮🇹 Италия</div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#order" class="btn-primary">Оставить заявку в Телеграм</a>
+          <a href="https://t.me/k_veronika96" target="_blank" rel="noopener" class="btn-secondary">Перейти в чат @k_veronika96</a>
+        </div>
+
+        <div class="hero-mini-cards">
+          <div class="mini-card">
+            <div class="mini-card-title">Запись в ВЦ</div>
+            <div class="mini-card-desc">Ловля мест и срочная подача</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Документы</div>
+            <div class="mini-card-desc">Анкеты, брони, маршруты</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Консультация</div>
+            <div class="mini-card-desc">Разбор вашей ситуации 24/7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-photo-wrap">
+          <!-- Укажите здесь имя вашего файла фото (например veronika.jpg), если оно лежит в папке D:/site/ -->
+          <img src="veronika.jpg" alt="Визовый агент Вероника" onerror="this.style.display='none'" />
+          <div class="profile-fallback">
+            Положите фото <strong>veronika.jpg</strong> в папку с сайтом
+          </div>
+          <div class="profile-overlay">
+            <div>
+              <div class="profile-name">Вероника</div>
+              <div class="profile-role">Визовый агент • visa_ver.by</div>
+            </div>
+            <div class="status-badge">
+              <span class="status-dot"></span> На связи
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="section" id="quiz">
+    <div class="container">
+      <div class="section-head">
+        <h2>Подбор визы за 15 секунд</h2>
+        <p>Ответьте на 3 коротких вопроса — подскажу подходящий вариант и сразу передам его в заявку</p>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-box" data-group="country">
+          <div class="quiz-box-title">1. Куда планируете поездку?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt active" data-val="Польша">Польша</button>
+            <button type="button" class="quiz-opt" data-val="Испания">Испания</button>
+            <button type="button" class="quiz-opt" data-val="Греция">Греция</button>
+            <button type="button" class="quiz-opt" data-val="Италия">Италия</button>
+          </div>
+        </div>
+
+        <div class="quiz-box" data-group="goal">
+          <div class="quiz-box-title">2. Какая основная цель?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt active" data-val="Туризм / отдых">Туризм / отдых</button>
+            <button type="button" class="quiz-opt" data-val="Работа / водитель">Работа / водитель</button>
+            <button type="button" class="quiz-opt" data-val="К родным / деловая">К родным / деловая</button>
+            <button type="button" class="quiz-opt" data-val="Учёба / КП">Учёба / КП</button>
+          </div>
+        </div>
+
+        <div class="quiz-box" data-group="invite">
+          <div class="quiz-box-title">3. Есть ли приглашение или карта поляка?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt active" data-val="Нет, нужна обычная подача">Нет, нужна обычная подача</button>
+            <button type="button" class="quiz-opt" data-val="Есть приглашение">Есть приглашение</button>
+            <button type="button" class="quiz-opt" data-val="Есть Карта Поляка">Есть Карта Поляка</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-result-bar">
+        <div>
+          <div class="quiz-result-label">Рекомендуемый вариант:</div>
+          <div class="quiz-result-value" id="quizResultText">Польша — Тип С (шенген) • Туризм / отдых</div>
+        </div>
+        <button type="button" class="btn-primary" id="applyQuizBtn">Передать в заявку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-head">
+        <h2>Чем я могу Вам помочь?</h2>
+        <p>Выберите подходящее направление, чтобы сразу перейти к оформлению</p>
+      </div>
+
+      <div class="dest-grid">
+        <div class="dest-card">
+          <div>
+            <div class="dest-top">
+              <div class="dest-title">🇵🇱 Польша</div>
+              <span class="dest-badge">Тип Д и Тип С</span>
+            </div>
+            <div class="dest-info">
+              <p><strong>Тип Д (национальная):</strong> водительская, рабочая, гостевая, студенческая, по карте поляка</p>
+              <p><strong>Тип С (шенген):</strong> туристическая, гостевая, деловая</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Польша — оформление визы">Выбрать Польшу</button>
+        </div>
+
+        <div class="dest-card">
+          <div>
+            <div class="dest-top">
+              <div class="dest-title">🇪🇸 Испания</div>
+              <span class="dest-badge">Минск и Москва</span>
+            </div>
+            <div class="dest-info">
+              <p><strong>Запись в ВЦ:</strong> нормал / премиум подача (Минск, Москва)</p>
+              <p><strong>Документы:</strong> сбор полного пакета, анкета, брони</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Испания — запись и документы">Выбрать Испанию</button>
+        </div>
+
+        <div class="dest-card">
+          <div>
+            <div class="dest-top">
+              <div class="dest-title">🇬🇷 Греция</div>
+              <span class="dest-badge">Ускоренная подача</span>
+            </div>
+            <div class="dest-info">
+              <p><strong>Запись:</strong> быстрая запись и ускоренная подача</p>
+              <p><strong>Документы:</strong> полное сопровождение и подготовка</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Греция — ускоренная подача">Выбрать Грецию</button>
+        </div>
+
+        <div class="dest-card">
+          <div>
+            <div class="dest-top">
+              <div class="dest-title">🇮🇹 Италия</div>
+              <span class="dest-badge">По приглашению</span>
+            </div>
+            <div class="dest-info">
+              <p><strong>Запись в ВЦ:</strong> по приглашению от близких родственников или деловому приглашению</p>
+              <p><strong>Документы:</strong> проверка приглашения и подготовка пакета</p>
+            </div>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Италия — подача по приглашению">Выбрать Италию</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Отдельные визовые услуги</h2>
+        <p>Можно заказать как оформление под ключ, так и точечную помощь с записью или документами</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card">
+          <div>
+            <div class="info-card-top">
+              <h3>Любая запись в ВЦ Польши</h3>
+              <span class="price-tag">230 р.</span>
+            </div>
+            <p style="margin-top: 10px;">Ловля свободного слота на подачу в визовый центр Польши под вашу категорию визы.</p>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Любая запись в ВЦ Польши — 230 р.">Выбрать услугу</button>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="info-card-top">
+              <h3>Запись в ВЦ Испании</h3>
+              <span class="price-tag">от 250 р.</span>
+            </div>
+            <p style="margin-top: 10px;">Запись на обычную (нормал) или премиум-подачу в Минске и Москве.</p>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Запись в ВЦ Испании">Выбрать услугу</button>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="info-card-top">
+              <h3>Полный пакет документов</h3>
+              <span class="price-tag">под ключ</span>
+            </div>
+            <p style="margin-top: 10px;">Заполнение визовой анкеты, выкупленные брони отелей и билетов, страховка и маршрутный лист.</p>
+          </div>
+          <button type="button" class="btn-card select-service" data-service="Сбор полного пакета документов">Выбрать услугу</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <h2>Сложные и срочные случаи</h2>
+        <p>Беру в работу нестандартные ситуации и помогаю податься в сжатые сроки</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card">
+          <h3>Водительская виза (C/CE)</h3>
+          <p>Срочная запись на подачу, проверка документов от работодателя и безошибочная анкета.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Туристическая подача в Минске</h3>
+          <p>Запись на премиум-подачу, выкупленные брони и грамотный маршрутный лист.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Поездка к близким родственникам</h3>
+          <p>Подготовка пакета документов по приглашению и запись в визовый центр.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как проходит работа</h2>
+        <p>Понятный процесс от первого сообщения до получения паспорта с визой</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Разбор ситуации</h3>
+          <p>Определяем оптимальную страну и тип визы под ваши цели и сроки поездки.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Запись в ВЦ</h3>
+          <p>Беру на себя мониторинг и ловлю свободных мест на подачу в визовый центр.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Сбор документов</h3>
+          <p>Заполняю анкету, оформляю брони, страховку и проверяю каждую справку.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Подача и виза</h3>
+          <p>Вы приходите в ВЦ с готовым комплектом документов и получаете паспорт с визой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approvals -->
+  <section class="section" id="approvals">
+    <div class="container">
+      <div class="section-head">
+        <h2>Недавние одобрения</h2>
+        <p>Реальные кейсы клиентов по основным европейским направлениям</p>
+      </div>
+
+      <div class="approvals-grid">
+        <div class="approval-card">
+          <div class="approval-top">
+            <span class="approval-country">🇵🇱 Польша • Тип D (водитель)</span>
+            <span class="approval-term">Виза на 1 год</span>
+          </div>
+          <p>Срочная запись в ВЦ и полная проверка документов от польского перевозчика.</p>
+        </div>
+
+        <div class="approval-card">
+          <div class="approval-top">
+            <span class="approval-country">🇪🇸 Испания • Туризм</span>
+            <span class="approval-term">Мультивиза</span>
+          </div>
+          <p>Премиум-подача в Минске, подготовка маршрутного листа и подтверждённых броней.</p>
+        </div>
+
+        <div class="approval-card">
+          <div class="approval-top">
+            <span class="approval-country">🇮🇹 Италия • По приглашению</span>
+            <span class="approval-term">Одобрено</span>
+          </div>
+          <p>Поездка к близким родственникам: проверка приглашения, страховка и запись на подачу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section class="section" id="order">
+    <div class="container">
+      <div class="form-wrap">
+        <div class="form-left">
+          <div class="pill-tag">Прямая связь с агентом</div>
+          <h2>Отправить заявку в Телеграм</h2>
+          <p>
+            Заполните данные справа — сообщение сформируется автоматически и откроется личный чат с Вероникой (@k_veronika96).
+          </p>
+          <div class="form-links">
+            <a href="https://t.me/k_veronika96" target="_blank" rel="noopener" class="btn-secondary">✈ Открыть Телеграм</a>
+            <a href="https://instagram.com/visa_ver.by" target="_blank" rel="noopener" class="btn-secondary">Инстаграм visa_ver.by</a>
+          </div>
+        </div>
+
+        <form class="form-fields" id="tgForm">
+          <div class="field-group">
+            <label for="clientName">Ваше имя</label>
+            <input type="text" id="clientName" class="field-control" placeholder="Например: Алексей" required />
+          </div>
+
+          <div class="field-group">
+            <label for="clientContact">Телефон или ник в Телеграм</label>
+            <input type="text" id="clientContact" class="field-control" placeholder="+375 (__) ___-__-__ или @ник" required />
+          </div>
+
+          <div class="field-group">
+            <label for="clientService">Интересующее направление или услуга</label>
+            <select id="clientService" class="field-control">
+              <option value="Любая запись в ВЦ Польши — 230 р.">Любая запись в ВЦ Польши — 230 р.</option>
+              <option value="Польша — оформление визы">Польша — оформление визы (Тип Д / Тип С)</option>
+              <option value="Испания — запись и документы">Испания — запись и документы</option>
+              <option value="Греция — ускоренная подача">Греция — ускоренная подача</option>
+              <option value="Италия — подача по приглашению">Италия — подача по приглашению</option>
+              <option value="Запись в ВЦ Испании">Запись в ВЦ Испании</option>
+              <option value="Сбор полного пакета документов">Сбор полного пакета документов</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="clientComment">Комментарий или желаемые сроки</label>
+            <textarea id="clientComment" class="field-control" placeholder="Укажите город подачи или детали поездки..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Отправить заявку Веронике в Телеграм</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><strong>visa_ver.by</strong> • Визовый агент Вероника</div>
+      <div>Телеграм: <a href="https://t.me/k_veronika96" target="_blank" rel="noopener">@k_veronika96</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Логика квиза
+    const state = {
+      country: "Польша",
+      goal: "Туризм / отдых",
+      invite: "Нет, нужна обычная подача"
+    };
+
+    const resultEl = document.getElementById("quizResultText");
+
+    function updateQuizResult() {
+      let visaType = "Тип С (шенген)";
+      if (
+        state.country === "Польша" &&
+        (state.goal === "Работа / водитель" ||
+          state.goal === "Учёба / КП" ||
+          state.invite === "Есть Карта Поляка")
+      ) {
+        visaType = "Тип Д (национальная)";
+      }
+      resultEl.textContent = `${state.country} — ${visaType} • ${state.goal}`;
+    }
+
+    document.querySelectorAll(".quiz-box").forEach((box) => {
+      const group = box.dataset.group;
+      box.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[group] = btn.dataset.val;
+          updateQuizResult();
+        });
+      });
+    });
+
+    // Передача результата квиза в форму
+    document.getElementById("applyQuizBtn").addEventListener("click", () => {
+      const select = document.getElementById("clientService");
+      const comment = document.getElementById("clientComment");
+      const targetVal = `${state.country} — оформление визы`;
+
+      for (let opt of select.options) {
+        if (opt.value === targetVal) {
+          select.value = targetVal;
+          break;
+        }
+      }
+      comment.value = `Подбор: ${resultEl.textContent} (${state.invite})`;
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Выбор услуги из карточек
+    document.querySelectorAll(".select-service").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const service = btn.dataset.service;
+        const select = document.getElementById("clientService");
+        select.value = service;
+        document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Отправка заявки в Telegram
+    document.getElementById("tgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientContact").value.trim();
+      const service = document.getElementById("clientService").value;
+      const comment = document.getElementById("clientComment").value.trim();
+
+      const lines = [
+        "Здравствуйте, Вероника! Заявка с сайта visa_ver.by:",
+        `• Имя: ${name}`,
+        `• Контакт: ${contact}`,
+        `• Услуга: ${service}`
+      ];
+      if (comment) {
+        lines.push(`• Комментарий: ${comment}`);
+      }
+
+      const text = encodeURIComponent(lines.join(""));
+      window.open(`https://t.me/k_veronika96?text=${text}`, "_blank");
+    });
+  </script>
+</body>
+</html>
